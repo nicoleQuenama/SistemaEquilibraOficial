@@ -1,0 +1,184 @@
+/* Contenedor con márgenes de respiración estándar */
+.register-doctor-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+/* Encabezado del módulo */
+.register-header {
+  margin-bottom: 2rem;
+}
+
+.register-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 0.25rem 0;
+}
+
+.register-header p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Tarjeta contenedora con profundidad */
+.register-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: 2rem;
+}
+
+/* Bloques de sección (Ley de Región Común) */
+.form-section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0 0 1.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Malla/Grid responsiva para los campos */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Móvil por defecto */
+  gap: 1.5rem;
+}
+
+@media (min-width: 650px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr); /* Escritorio y Tablets */
+  }
+}
+
+/* Selectores nativos estilizados con nuestra paleta */
+.select-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.select-wrapper label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.select-clinical {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast);
+  cursor: pointer;
+}
+
+.select-clinical:focus {
+  border-color: var(--color-primary);
+  background-color: #FFFFFF;
+}
+
+/* Zona de Carga de Archivos (File Uploaders) */
+.file-upload-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.file-upload-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.file-dropzone {
+  border: 2px dashed var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+  background-color: var(--color-bg-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.file-dropzone:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-bg);
+  color: var(--color-primary-hover);
+}
+
+.file-dropzone input[type="file"] {
+  display: none; /* Escondemos el input nativo feo */
+}
+
+.file-dropzone span {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.file-dropzone strong {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.file-selected-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Área de botones de acción inferior */
+.form-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-cancel {
+  padding: 0.875rem 2rem;
+  background-color: transparent;
+  border: 1px solid var(--color-border-light);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.btn-cancel:hover {
+  background-color: var(--color-bg-main);
+}

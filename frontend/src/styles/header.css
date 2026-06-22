@@ -1,0 +1,286 @@
+/* ==========================================================================
+   EQUILIBRA MEDICAL SYSTEM - HEADER STYLES (PREMIUM UI)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CONTENEDOR PRINCIPAL (HEADER)
+   -------------------------------------------------------------------------- */
+.clinical-header-premium {
+  /* PALETA DE COLORES: Usamos un degradado de nuestra identidad médica */
+  background: linear-gradient(135deg, #09504B 0%, #0F766E 100%);
+  color: #FFFFFF;
+  
+  /* DIMENSIONES: Altura robusta para dar presencia institucional */
+  height: 84px; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem; /* Margen interno a los lados */
+  
+  /* ELEVACIÓN: Sombra suave para separar el header del contenido inferior */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 100; /* Asegura que la barra esté por encima del fondo de la página */
+  
+  /* NORMATIVA UI: ¡NUNCA usar 'overflow: hidden' aquí! 
+     Si se oculta el overflow, los menús desplegables se recortarían y no se verían. */
+}
+
+/* Detalle geométrico sutil (Luz diagonal en el fondo) */
+.clinical-header-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 100%;
+  height: 100%;
+  /* Crea un reflejo translúcido muy fino */
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+  transform: skewX(-30deg); /* Inclina la luz para darle dinamismo */
+  pointer-events: none; /* Evita que interfiera con los clics del usuario */
+}
+
+
+/* --------------------------------------------------------------------------
+   2. LOGOTIPO Y MARCA (IZQUIERDA)
+   -------------------------------------------------------------------------- */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem; /* Espacio entre el ícono de Activity y el texto */
+  z-index: 1;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text h1 {
+  font-size: 1.45rem; /* Tamaño del título principal */
+  font-weight: 800;    /* Extra Bold para jerarquía */
+  letter-spacing: 1px; /* Separación de letras corporativa */
+  margin: 0;
+  line-height: 1;
+}
+
+.brand-text span {
+  font-size: 0.7rem;   /* Subtexto pequeño */
+  letter-spacing: 2px; /* Mayor separación para estilo minimalista */
+  opacity: 0.75;       /* Color ligeramente más apagado que el blanco puro */
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. NAVEGACIÓN CENTRAL (MENÚ PRINCIPAL)
+   -------------------------------------------------------------------------- */
+.header-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center; /* Centra el menú en la pantalla */
+  z-index: 1;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2.5rem; /* Espaciado entre botones del menú. Modificar si añades más links */
+  align-items: center;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85); /* Blanco semitransparente por defecto */
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  padding: 0.6rem 0;
+  transition: all 0.3s ease; /* Suaviza la animación de color */
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+}
+
+/* INTERACCIÓN (Hover): Se ilumina en tono menta brillante al pasar el cursor */
+.nav-link:hover {
+  color: #5EEAD4; 
+  text-shadow: 0 0 8px rgba(94, 234, 212, 0.4); /* Sutil brillo de luz */
+}
+
+/* ESTADO ACTIVO: Resalta la página donde se encuentra el usuario actualmente */
+.nav-link.active {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* Línea indicadora animada debajo del link activo/hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0; /* Inicia en 0 para expandirse desde la izquierda */
+  height: 2px;
+  background-color: #5EEAD4;
+  transition: width 0.3s ease; /* Animación de expansión de la línea */
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%; /* Se expande por completo */
+}
+
+
+/* --------------------------------------------------------------------------
+   4. DROPDOWN / MENÚ DESPLEGABLE (GESTIÓN ADMINISTRATIVA)
+   -------------------------------------------------------------------------- */
+.nav-dropdown {
+  position: relative; /* Base para posicionar el menú flotante relativo a este ítem */
+}
+
+/* Animación de la flechita del dropdown */
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+}
+
+/* Gira la flecha cuando el dropdown está abierto (clase .open manejada en React) */
+.dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* Caja blanca contenedora del menú flotante */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px); /* Centrado horizontal e inicio inferior */
+  background: #FFFFFF;
+  border-radius: 0.5rem; /* Esquinas redondeadas del contenedor */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Sombra pronunciada (Elevación flotante) */
+  list-style: none;
+  margin: 0;
+  
+  /* NORMATIVA UI: Separación vertical interna para proteger los bordes, 
+     pero 0 horizontal para que los botones toquen los extremos (Full-Bleed) */
+  padding: 0.5rem 0; 
+  
+  min-width: 220px; /* Ancho mínimo de la cajita */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease; /* Transición suave de aparición */
+  
+  /* PRIORIDAD DE CAPA: Obliga al menú a estar sobre las tablas/gráficos del Home/Empleados */
+  z-index: 1000; 
+  
+  /* NORMATIVA UI: Recorta el color de fondo de los botones internos para 
+     que sigan la curva redondeada de la caja blanca en las esquinas */
+  overflow: hidden; 
+}
+
+/* Muestra el menú cuando tiene la clase open */
+.nav-dropdown.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(5px); /* Desplazamiento sutil hacia arriba al abrir */
+}
+
+/* Botones internos del dropdown (Ej. Empleados) */
+.dropdown-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  
+  /* NORMATIVA UI: Padding lateral amplio (1.5rem) para compensar los bordes 
+     y mejorar la simetría visual */
+  padding: 0.85rem 1.5rem; 
+  
+  font-size: 0.9rem;
+  color: var(--color-text-primary, #333333); /* El texto mantiene su legibilidad oscura */
+  font-weight: 500;
+  
+  /* NORMATIVA UI: Sin esquinas redondeadas individuales para que cubra de borde a borde */
+  border-radius: 0; 
+  
+  cursor: pointer;
+  transition: background-color 0.15s ease; /* Animación rápida para el cambio de fondo */
+}
+
+/* LEY DE FITTS (Hover): El fondo se pinta de menta claro al pasar el ratón de tope a tope */
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: #CCFBF1; /* Tono de la paleta médica corporativa */
+  outline: none;
+}
+
+/* RETROALIMENTACIÓN TÁCTIL (Active): Al hacer el clic físico se oscurece un poco más */
+.dropdown-item:active {
+  background-color: #99F6E4; 
+}
+
+
+/* --------------------------------------------------------------------------
+   5. ACCIONES DE USUARIO Y PERFIL (DERECHA)
+   -------------------------------------------------------------------------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  z-index: 1;
+}
+
+.header-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Círculo contenedor del avatar del doctor */
+.user-avatar {
+  background: rgba(255, 255, 255, 0.15); /* Fondo blanco translúcido */
+  padding: 0.5rem;
+  border-radius: 50%; /* Transforma el recuadro en una circunferencia perfecta */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #E2E8F0; /* Tono gris claro elegante */
+  letter-spacing: 0.5px;
+}
+
+/* Línea vertical divisoria entre el perfil y el botón salir */
+.header-divider {
+  width: 1px;
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Botón de Salir (LogOut) */
+.btn-logout {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.3rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+/* Alerta de salida sutil: se tiñe de un fondo rojo translúcido e ícono rosa */
+.btn-logout:hover {
+  background: rgba(220, 38, 38, 0.15); 
+  color: #FDA4AF;
+}

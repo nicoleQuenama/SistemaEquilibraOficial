@@ -1,0 +1,111 @@
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS PARA VINCULACIÓN APP / TUTORES
+   ========================================================================== */
+
+.code-display {
+  background: #F1F5F9;
+  border: 1px dashed #94A3B8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #0F172A;
+  letter-spacing: 2px;
+}
+
+.code-result-box {
+  background: #ECFDF5;
+  border: 2px solid #10B981;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 1rem;
+}
+
+.giant-code {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #047857;
+  letter-spacing: 8px;
+  font-family: monospace;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- ESTILOS DE LA LISTA DE BÚSQUEDA DE TUTORES (MODAL) --- */
+.search-patient-stage { 
+  display: flex; 
+  flex-direction: column; 
+}
+
+.results-selector-box {
+  margin-top: 1.25rem;
+}
+
+.results-label {
+  font-size: 0.85rem;
+  color: #475569;
+  margin: 0 0 0.75rem 0;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.tutor-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tutor-result-item:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.tutor-result-item.selected {
+  background-color: #F0FDF4;
+  border-color: #10B981;
+}
+
+.tutor-result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tutor-name-badge {
+  font-size: 0.95rem;
+  color: #334155;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.tutor-doc-meta {
+  font-size: 0.8rem;
+  color: #64748B;
+}
+
+.tutor-result-item.selected .tutor-name-badge {
+  font-weight: 700;
+  color: #065F46;
+}

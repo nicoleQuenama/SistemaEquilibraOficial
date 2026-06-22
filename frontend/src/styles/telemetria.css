@@ -1,0 +1,221 @@
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS PARA TELEMETRÍA (LAYOUT 3 COLUMNAS INDEPENDIENTES)
+   ========================================================================== */
+
+.telemetria-layout { 
+  display: flex; 
+  gap: 1.5rem; 
+  height: calc(100vh - 180px); /* Ocupa el alto de la pantalla restando el header */
+  align-items: stretch; 
+}
+
+/* --- COLUMNA 1: LISTA LATERAL IZQUIERDA --- */
+.telemetria-sidebar { 
+  width: 320px; 
+  flex-shrink: 0;
+  background: white; 
+  border: 1px solid var(--color-border-light); 
+  border-radius: 16px; 
+  padding: 1.5rem; 
+  display: flex; 
+  flex-direction: column; 
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04); 
+}
+
+.hw-list { display: flex; flex-direction: column; gap: 0.5rem; overflow-y: auto; flex: 1; }
+.hw-list-item { display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem; border-radius: 12px; border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease; background: #F8FAFC; }
+.hw-list-item:hover { background: #F1F5F9; }
+.hw-list-item.active { background: var(--color-primary-bg); border-color: var(--color-primary-light); }
+.hw-list-icon { background: white; padding: 0.5rem; border-radius: 8px; color: var(--color-primary); box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+.hw-list-title { font-weight: 700; color: var(--color-text-primary); font-size: 0.85rem; }
+.empty-search-text { text-align: center; padding: 2rem; color: #94A3B8; font-size: 0.85rem; }
+
+/* Batería */
+.battery-badge { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 20px; background: white; }
+.battery-badge.success { color: #16A34A; border: 1px solid #16A34A; }
+.battery-badge.warning { color: #D97706; border: 1px solid #D97706; }
+.battery-badge.danger { color: #DC2626; border: 1px solid #DC2626; }
+
+/* --- COLUMNA 2: PANEL CENTRAL (IMAGEN) --- */
+.telemetria-main-panel { 
+  flex: 1; 
+  min-width: 0; /* Vital para que no rompa el flexbox en pantallas pequeñas */
+  background: white; 
+  border: 1px solid var(--color-border-light); 
+  border-radius: 16px; 
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04); 
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; 
+}
+
+.hw-large-view { display: flex; flex-direction: column; height: 100%; }
+.hw-large-header { padding: 1.25rem 2rem; background: #F8FAFC; border-bottom: 1px solid var(--color-border-light); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;}
+.hw-large-header h3 { margin: 0; display: flex; align-items: center; gap: 10px; color: #0F172A; font-size: 1.25rem; }
+.hw-connection-status { display: flex; align-items: center; gap: 6px; color: #059669; background: #D1FAE5; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+.empty-state-large { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--color-text-muted); font-size: 1.1rem; font-weight: 500; }
+
+.pair-visualizer-body {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #F8FAFC 0%, #FFFFFF 100%);
+  padding: 1.5rem;
+  overflow: hidden; /* Evita que la imagen sobresalga del panel blanco */
+}
+
+/* ==========================================================================
+   COLUMNA 3: PANEL LATERAL DE DATOS (NUEVO)
+   ========================================================================== */
+.telemetria-right-sidebar {
+  width: 340px; 
+  flex-shrink: 0;
+  background: white; 
+  border: 1px solid var(--color-border-light); 
+  border-radius: 16px; 
+  padding: 1.5rem; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.5rem;
+  overflow-y: auto; /* Permite scrollear si los datos son muy largos */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04); 
+}
+
+.pair-side-data {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pair-side-label {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #1E293B;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #E2E8F0;
+  width: 100%;
+}
+
+.telemetry-data-card {
+  background: white; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem; 
+  display: flex; flex-direction: column; gap: 0.85rem; box-shadow: 0 4px 12px rgba(0,0,0,0.02); 
+}
+.data-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 600; color: #475569; }
+.data-label { text-transform: uppercase; font-size: 0.75rem; font-weight: 800; color: #64748B; }
+.data-mono { font-family: monospace; color: #0F172A; background: #F1F5F9; padding: 4px 8px; border-radius: 6px; font-weight: 700; letter-spacing: 0.5px; }
+
+.sensor-stats-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.stat-mini-box { 
+  background: white; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.85rem 0.5rem; 
+  display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.02); 
+}
+.stat-mini-box .sl { font-size: 0.65rem; font-weight: 800; color: #64748B; text-transform: uppercase; margin-bottom: 6px; text-align: center; line-height: 1.2; }
+.stat-mini-box .sv { font-size: 1.35rem; font-weight: 900; color: #0F172A; }
+
+.border-blue { border-top: 4px solid #3B82F6; }
+.border-red { border-top: 4px solid #EF4444; }
+.border-orange { border-top: 4px solid #F59E0B; }
+.border-teal { border-top: 4px solid #14B8A6; }
+
+/* ==========================================================================
+   IMAGEN GIGANTE Y SENSORES (Mantiene proporciones exactas)
+   ========================================================================== */
+.real-image-container {
+  position: relative;
+  height: 100%; /* Toma todo el espacio disponible */
+  aspect-ratio: 1 / 1; /* Forzamos un cuadrado perfecto para que las coordenadas de los sensores no se muevan jamás */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.plantillas-base-img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain; /* Evita que la imagen se deforme o estire */
+  display: block;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+}
+
+.sensor-dot-real {
+  position: absolute;
+  transform: translate(-50%, -50%); 
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+  animation: pulseSensor 2s infinite ease-in-out;
+}
+
+@keyframes pulseSensor {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.sensor-value {
+  color: #FFFFFF; font-size: 0.9rem; font-weight: 900; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   COORDENADAS EXACTAS PARA LOS SENSORES
+   -------------------------------------------------------------------------- */
+
+/* PIE IZQUIERDO */
+.talon-izq {
+  top: 80%; left: 29%;
+  width: 45px; height: 45px;
+  background: radial-gradient(circle, #3B82F6 10%, rgba(59, 130, 246, 0) 70%); box-shadow: 0 0 25px 8px rgba(59, 130, 246, 0.6);
+}
+.arco-izq { 
+  top: 55%; left: 36%;
+  width: 45px; height: 45px;
+  background: radial-gradient(circle, #EF4444 10%, rgba(239, 68, 68, 0) 70%); box-shadow: 0 0 25px 8px rgba(239, 68, 68, 0.6);
+}
+.meta-int-izq { 
+  top: 26%; left: 34%;
+  width: 50px; height: 50px;
+  background: radial-gradient(circle, #F59E0B 10%, rgba(245, 158, 11, 0) 70%); box-shadow: 0 0 30px 10px rgba(245, 158, 11, 0.6);
+}
+.meta-ext-izq { 
+  top: 32%; left: 22%;
+  width: 40px; height: 40px;
+  background: radial-gradient(circle, #14B8A6 10%, rgba(20, 184, 166, 0) 70%); box-shadow: 0 0 25px 8px rgba(20, 184, 166, 0.6);
+}
+
+/* PIE DERECHO */
+.talon-der {
+  top: 80%; left: 71%;
+  width: 45px; height: 45px;
+  background: radial-gradient(circle, #3B82F6 10%, rgba(59, 130, 246, 0) 70%); box-shadow: 0 0 25px 8px rgba(59, 130, 246, 0.6);
+}
+.arco-der { 
+  top: 55%; left: 64%;
+  width: 45px; height: 45px;
+  background: radial-gradient(circle, #EF4444 10%, rgba(239, 68, 68, 0) 70%); box-shadow: 0 0 25px 8px rgba(239, 68, 68, 0.6);
+}
+.meta-int-der { 
+  top: 26%; left: 66%;
+  width: 50px; height: 50px;
+  background: radial-gradient(circle, #F59E0B 10%, rgba(245, 158, 11, 0) 70%); box-shadow: 0 0 30px 10px rgba(245, 158, 11, 0.6);
+}
+.meta-ext-der { 
+  top: 32%; left: 78%;
+  width: 40px; height: 40px;
+  background: radial-gradient(circle, #14B8A6 10%, rgba(20, 184, 166, 0) 70%); box-shadow: 0 0 25px 8px rgba(20, 184, 166, 0.6);
+}
